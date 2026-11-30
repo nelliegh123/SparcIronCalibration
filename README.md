@@ -10,6 +10,19 @@ threshold &      ToT vs Vh fit      ToT → charge        Fe-55 peak
 noise            per pixel          (electrons)         per pixel
 ```
 
+
+## Running
+
+1. Set `CHIP` in `chips.py`.
+2. Run `python calibrator.py`, which calls `s_curve.py`, `injection.py`, and `iron55.py`. These scripts can also be run separately. 
+
+Plots go to `../sparcPlots/<chip>/` and caches to `../sparcCache/<chip>/`. Data is read from `../../Stephan/data/<chip>/` (`injection/` and `iron55/`).
+
+**Requirements:** `numpy`, `scipy`, `matplotlib`, `tqdm`
+
+
+
+
 | Script | What it does | Use from another script |
 |---|---|---|
 | **`s_curve.py`** | Fits an S-curve (error function) to the hit efficiency vs. Vh of every pixel, which gives its **threshold** and **noise** in mV. Plots the S-curves, chip maps and histograms. | `scurve_thresholds(DATA_DIR, settings=...)` |
@@ -26,12 +39,3 @@ noise            per pixel          (electrons)         per pixel
 - **`plot_style.py`**: the shared look of all plots.
 - **`compare_vcasb.py`**: threshold and noise in electrons for vcasb 250 vs. 300.
 - **`compare_threshold.py`**: compares fitted and S-curve-fixed thresholds in the ToT vs. Vh fit.
-
-## Running
-
-1. Set `CHIP` in `chips.py`.
-2. Run the scripts in pipeline order, or just `python calibrator.py`, which calls the others.
-
-Plots go to `../sparcPlots/<chip>/` and caches to `../sparcCache/<chip>/`. Data is read from `../../Stephan/data/<chip>/` (`injection/` and `iron55/`).
-
-**Requirements:** `numpy`, `scipy`, `matplotlib`, `tqdm`
