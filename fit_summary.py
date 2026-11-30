@@ -5,7 +5,7 @@ Every pixel is counted once per step: either as fitted, or under the first reaso
 import numpy as np
 
 from chips import CHIP_NAME, DATA_DIR, chip
-from injection_scurve import NOISE_MARGIN
+from injection import NOISE_MARGIN
 from iron55 import FIT_FAILURES, MIN_HITS
 from s_curve import fit_all_pixels, load_scurves
 from sparc_analyzer import SPARCAnalyser

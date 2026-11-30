@@ -18,7 +18,7 @@ from scipy.optimize import OptimizeWarning, curve_fit
 
 from chips import CHIP_NAME as CHIP, PLOT_DIR, chip
 from fit_summary import print_summary
-from injection_scurve import DATA_DIR, curved_fit, load_calibration, lower_limit, tot_to_vh, upper_limit
+from injection import DATA_DIR, curved_fit, load_calibration, lower_limit, tot_to_vh, upper_limit
 from injection_chargeup import otsu_threshold  
 from plot_style import set_style, style_axes, style_map
 from sparc_analyzer import SPARCAnalyser
